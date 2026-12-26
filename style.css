@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+
+}
+
+body {
+    background: #fff2e4;
+}
+
+.background {
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #ffead5 0%,
+        #ffead5 50%,
+        #ff9100 50%,
+        #ff9100 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    background: linear-gradient(135deg, #ffd8a5, #ff9900);
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.circle1 {
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    right: 25%;
+}
+
+.circle2 {
+    width: 100px;
+    height: 100px;
+    left: -65px;
+    top: 45%;
+}
+
+.circle3 {
+    width: 110px;
+    height: 110px;
+    right: -40px;
+    top: 46%;
+}
+
+.circle4 {
+    width: 150px;
+    height: 150px;
+    bottom: -80px;
+    left: 15%;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    padding: 35px 55px;
+    border-radius: 15px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+.top-header {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.top-header h2 {
+    font-size: 22px;
+    color: #222;
+}
+
+.top-header span {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 12px;
+}
+
+.top-header a {
+    color: #ff9200;
+    text-decoration: none;
+}
+
+/* Progress */
+
+.progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.step {
+    text-align: center;
+    min-width: 100px;
+}
+
+.step span {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    background: #eee;
+    color: #888;
+    font-size: 12px;
+}
+
+.step.active span {
+    background: #ff9200;
+    color: white;
+}
+
+.step p {
+    font-size: 11px;
+    margin-top: 7px;
+    color: #555;
+}
+
+.line {
+    height: 1px;
+    width: 100px;
+    background: #ddd;
+    margin-top: -18px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+/* Fields */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    flex: 1;
+    min-width: 0;
+}
+
+.field label,
+.education-heading label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #f1f3f7;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 12px;
+    color: #333;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    box-shadow: 0 0 0 2px #ffbd68;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #aaa;
+}
+
+.field textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+/* Profile */
+
+.profile-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.name-field {
+    flex: 1;
+}
+
+.photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0 30px 20px;
+}
+
+.photo-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #ff9200;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.photo-section small {
+    font-size: 11px;
+}
+
+/* Two Columns */
+
+.two-column {
+    display: flex;
+    gap: 25px;
+}
+
+/* Gender */
+
+.gender-options {
+    display: flex;
+    gap: 25px;
+    padding: 12px 0;
+}
+
+.gender-options label {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.gender-options input {
+    accent-color: #ff9200;
+}
+
+/* Education */
+
+.education-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.education-heading button {
+    border: none;
+    background: transparent;
+    color: #ff9200;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.education-box {
+    background: #f1f3f7;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.education-box .field {
+    margin-bottom: 5px;
+}
+
+.education-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.education-actions button {
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: transparent;
+}
+
+.save-btn {
+    background: #ff9200;
+    color: white;
+}
+
+.education-record {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f3f7;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.education-record small {
+    font-size: 10px;
+    color: #888;
+}
+
+.education-record p {
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.record-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.record-icons button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Submit */
+
+.submit-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.submit-section button {
+    background: #ff9200;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 25px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255,146,0,0.3);
+}
+
+.submit-section button:hover,
+.save-btn:hover {
+    background: #e98200;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 25px 18px;
+    }
+
+    .two-column {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .progress .line {
+        width: 35px;
+    }
+
+    .step {
+        min-width: 75px;
+    }
+
+    .profile-section {
+        align-items: flex-start;
+    }
+
+    .photo-section {
+        margin: 0 0 20px 10px;
+    }
+
+    .education-record {
+        flex-wrap: wrap;
+    }
+
+    .education-box {
+        flex-direction: column;
+    }
+
+    .top-header span {
+        position: static;
+        display: block;
+        text-align: right;
+        margin-bottom: 15px;
+    }
+}
