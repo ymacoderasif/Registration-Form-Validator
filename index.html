@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.css" integrity="sha512-NhLySQDkiKSKnT+R795uaHWRQ7D3VuIvgeOLCK8cWq4w5fq4sWF90gj8eURpTqn/f1mFzqClpOz8JPlgVTLfFw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <div class="background">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+        <div class="circle circle4"></div>
+
+        <div class="form-container">
+
+            <div class="top-header">
+                <span>Already a Member? <a href="#">Sign in</a></span>
+                <h2>Sign up</h2>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress">
+                <div class="step active">
+                    <span>1</span>
+                    <p>Basic Details</p>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <span>2</span>
+                    <p>Contact Details</p>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <span>3</span>
+                    <p>Verification</p>
+                </div>
+            </div>
+
+            <h3>Basic Details</h3>
+
+            <form id="registrationForm">
+
+                <!-- Profile -->
+                <div class="profile-section">
+                    <div class="field name-field">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName"
+                            placeholder="Enter Full Name">
+                    </div>
+
+                    <div class="photo-section">
+                        <label for="profilePhoto" class="photo-btn">
+                            <i class="fa-regular fa-camera"></i>
+                        </label>
+                        <input type="file" id="profilePhoto"
+                            accept="image/*" hidden>
+                        <small>Add Photo</small>
+                    </div>
+                </div>
+
+                <!-- Constituency -->
+                <div class="field">
+                    <label>Constituency</label>
+                    <input type="text" id="constituency"
+                        placeholder="Select Constituency">
+                </div>
+
+                <!-- Party and Position -->
+                <div class="two-column">
+                    <div class="field">
+                        <label>Select Party You Work For</label>
+                        <select id="party">
+                            <option value="">- Select Party -</option>
+                            <option value="BJP">BJP</option>
+                            <option value="Congress">Congress</option>
+                            <option value="AAP">AAP</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Position</label>
+                        <select id="position">
+                            <option value="">- Select -</option>
+                            <option value="Member">Member</option>
+                            <option value="President">President</option>
+                            <option value="Leader">Leader</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DOB and Gender -->
+                <div class="two-column">
+
+                    <div class="field">
+                        <label>Date Of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+
+                    <div class="field">
+                        <label>Gender</label>
+
+                        <div class="gender-options">
+                            <label>
+                                <input type="radio" name="gender"
+                                    value="Male">
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio" name="gender"
+                                    value="Female">
+                                Female
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Vision -->
+                <div class="field">
+                    <label>Vision & Mission</label>
+                    <textarea id="vision"
+                        placeholder="Type Here..."></textarea>
+                </div>
+
+                <!-- Education -->
+                <div class="education-heading">
+                    <label>Education</label>
+                    <button type="button" id="addEducation">
+                        + Add Another Education
+                    </button>
+                </div>
+
+                <div id="educationContainer">
+
+                    <div class="education-box">
+
+                        <div class="field">
+                            <label>Degree</label>
+                            <input type="text" placeholder="Enter Degree">
+                        </div>
+
+                        <div class="field">
+                            <label>College / University</label>
+                            <input type="text"
+                                placeholder="Enter College / University">
+                        </div>
+
+                        <div class="field">
+                            <label>Graduation Year</label>
+                            <input type="number"
+                                placeholder="YYYY">
+                        </div>
+
+                        <div class="education-actions">
+                            <button type="button" class="cancel-btn">
+                                Cancel
+                            </button>
+
+                            <button type="button" class="save-btn">
+                                Save
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Education List -->
+                <div class="education-record">
+
+                    <div>
+                        <small>Degree</small>
+                        <p>Degree Name</p>
+                    </div>
+
+                    <div>
+                        <small>College / University</small>
+                        <p>College name appears here</p>
+                    </div>
+
+                    <div>
+                        <small>Graduation Year</small>
+                        <p>1999</p>
+                    </div>
+
+                    <div class="record-icons">
+                        <button type="button">✏️</button>
+                        <button type="button">🗑️</button>
+                    </div>
+
+                </div>
+
+                <!-- Submit -->
+                <div class="submit-section">
+                    <button type="submit" id="submitBtn">
+                        Save & Continue
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
