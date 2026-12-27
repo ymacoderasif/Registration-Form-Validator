@@ -17,6 +17,9 @@ PositionSelected.parentElement.appendChild(PositionError);
 let DateOfbirth = document.querySelector("#dob");
 let DateOfbirthError = document.createElement("p");
 DateOfbirth.parentElement.appendChild(DateOfbirthError);
+let genderSelect = document.querySelector(".gender-options");
+let GenderError = document.createElement("p");
+genderSelect.parentElement.appendChild(GenderError);
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -171,3 +174,19 @@ DateOfbirth.addEventListener("change", function(){
 
 
 });//DOB functionality Code End....
+
+
+//Gender functionality Code Started...
+document.querySelectorAll('input[name="gender"]').forEach(function(radio){
+  radio.addEventListener("change",function(){
+let selectGender = document.querySelector('input[name="gender"]:checked');
+
+    if(!selectGender){
+      GenderError.textContent = "Plese Select Your Gender";
+      GenderError.style.color = "red";
+    }else{
+      GenderError.textContent = `${selectGender.value} Selected`;
+      GenderError.style.color = "green";
+    }
+  });
+});
