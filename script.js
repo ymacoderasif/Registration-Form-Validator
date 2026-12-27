@@ -30,12 +30,13 @@ profilePhotoInput.addEventListener("change", function () {
   
 });//Profile Code End....
 
+
+//Full Name Code Started......
 formSubmit.addEventListener("submit", function (FormDetail) {
   FormDetail.preventDefault();
   let fullNameCheck = fullName.value.trim();
   let isvalid = true;
 
-  //Full Name Code Started......
   if (fullNameCheck === "") {
     fullNameError.textContent = "Full Name is required";
     fullNameError.style.color = "red";
@@ -56,7 +57,9 @@ formSubmit.addEventListener("submit", function (FormDetail) {
       fullNameError.textContent = "Valid Name";
       fullNameError.style.color = "green";
     }
-  } //Full Name Code Close...
+  } 
+});//Full Name Code Close...
 
-  
-});
+
+
+//Constituency Validation Code Started....
