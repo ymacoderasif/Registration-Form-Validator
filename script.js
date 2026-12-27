@@ -14,29 +14,27 @@ Politicalparty.parentElement.appendChild(PoliticalpartyError);
 
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
-let allowedType = ["image/jpeg","image/jpg", "image/png"];
+let allowedType = ["image/jpeg", "image/jpg", "image/png"];
 
 //Profile Photo Code Started.....
 profilePhotoInput.addEventListener("change", function () {
-  if(profilePhotoInput.files.length === 0){
+  if (profilePhotoInput.files.length === 0) {
     profilePhotoError.textContent = "";
-  }else{
+  } else {
     let files = profilePhotoInput.files[0];
-    if(!allowedType.includes(files.type)){
+    if (!allowedType.includes(files.type)) {
       profilePhotoError.textContent = "Invalid Image";
       profilePhotoError.style.color = "red";
-    }else if(files.size > 2*1024*1024){
+    } else if (files.size > 2 * 1024 * 1024) {
       profilePhotoError.textContent = "File size must be under 2MB";
       profilePhotoError.style.color = "red";
       profilePhotoInput.value = "";
-    }else{
+    } else {
       profilePhotoError.textContent = "Valid Image";
       profilePhotoError.style.color = "green";
     }
   }
-  
-});//Profile Code End....
-
+}); //Profile Code End....
 
 //Full Name Code Started......
 formSubmit.addEventListener("submit", function (FormDetail) {
@@ -64,40 +62,55 @@ formSubmit.addEventListener("submit", function (FormDetail) {
       fullNameError.textContent = "Valid Name";
       fullNameError.style.color = "green";
     }
-  } 
-});//Full Name Code Close...
-
-
+  }
+}); //Full Name Code Close...
 
 //Constituency Validation Code Started....
-Constituencyinput.addEventListener("input", function(){
+Constituencyinput.addEventListener("input", function () {
   let constituencyCheck = Constituencyinput.value.trim();
   let constituencyisValue = true;
-  if(constituencyCheck === ""){
+  if (constituencyCheck === "") {
     constituencyError.textContent = "Enter a Constituency";
     constituencyError.style.color = "red";
     constituencyisValue = false;
-    
-  }else{
-    if(constituencyCheck.length < 2){
-      constituencyError.textContent = "Constituency must be at least 2 characters long";
+  } else {
+    if (constituencyCheck.length < 2) {
+      constituencyError.textContent =
+        "Constituency must be at least 2 characters long";
       constituencyError.style.color = "red";
       constituencyisValue = false;
-    }else{
+    } else {
       let constituencyRegex = /^[a-zA-Z -]+$/;
       let ConstituencyAnswer = constituencyRegex.test(constituencyCheck);
-      if(!ConstituencyAnswer){
-        constituencyError.textContent = "Only letters, spaces, and hyphens are allowed.";
+      if (!ConstituencyAnswer) {
+        constituencyError.textContent =
+          "Only letters, spaces, and hyphens are allowed.";
         constituencyError.style.color = "red";
         constituencyisValue = false;
       }
     }
 
-    if(constituencyisValue){
+    if (constituencyisValue) {
       constituencyError.textContent = "Valid Constituency";
-      constituencyError.style.color = "green";  
+      constituencyError.style.color = "green";
     }
   }
 });
 
 //Political Party Functionality Code Started...
+Politicalparty.addEventListener("change", function () {
+  let PoliticalValue = true;
+  if(Politicalparty.value === ""){
+    PoliticalpartyError.textContent = "Please select a political party.";
+    PoliticalpartyError.style.color = "red";
+    PoliticalValue = false;
+  }else {
+    PoliticalpartyError.textContent = "";
+  }
+
+  if(PoliticalValue){
+    PoliticalpartyError.textContent = `${Politicalparty.value} Party Selected`;
+    PoliticalpartyError.style.color = "green";
+  }
+
+});//Political Party Code End...
