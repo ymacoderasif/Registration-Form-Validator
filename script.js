@@ -8,6 +8,9 @@ profilePhoto.appendChild(profilePhotoError);
 let Constituencyinput = document.querySelector("#constituency");
 let constituencyError = document.createElement("p");
 Constituencyinput.parentElement.appendChild(constituencyError);
+let Politicalparty = document.querySelector("#party");
+let PoliticalpartyError = document.createElement("p");
+Politicalparty.parentElement.appendChild(PoliticalpartyError);
 
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
@@ -96,3 +99,5 @@ Constituencyinput.addEventListener("input", function(){
     }
   }
 });
+
+//Political Party Functionality Code Started...
