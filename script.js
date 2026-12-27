@@ -14,7 +14,9 @@ Politicalparty.parentElement.appendChild(PoliticalpartyError);
 let PositionSelected = document.querySelector("#position");
 let PositionError = document.createElement("p");
 PositionSelected.parentElement.appendChild(PositionError);
-
+let DateOfbirth = document.querySelector("#dob");
+let DateOfbirthError = document.createElement("p");
+DateOfbirth.parentElement.appendChild(DateOfbirthError);
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -135,3 +137,6 @@ PositionSelected.addEventListener("change", function(){
   }
 
 });//Position Functionality Code end...
+
+
+//Date of birth Functionality code Started....
