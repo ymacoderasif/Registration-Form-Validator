@@ -13,7 +13,7 @@ let PoliticalpartyError = document.createElement("p");
 Politicalparty.parentElement.appendChild(PoliticalpartyError);
 let PositionSelected = document.querySelector("#position");
 let PositionError = document.createElement("p");
-PositionSelected.parentElement.appendChild(profilePhotoError);
+PositionSelected.parentElement.appendChild(PositionError);
 
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
@@ -120,3 +120,18 @@ Politicalparty.addEventListener("change", function () {
 
 
 //Position Functionality Code Started...
+PositionSelected.addEventListener("change", function(){
+  let PositionIsvalue = true;
+  if(PositionSelected.value === ""){
+    PositionError.textContent = "Please select a position.";
+    PositionError.style.color = "red";
+    PositionIsvalue = false;
+  }else{
+    PositionError.textContent = "";
+  }
+  if(PositionIsvalue){
+    PositionError.textContent = `${PositionSelected.value} Selected`;
+    PositionError.style.color = "green";
+  }
+
+});//Position Functionality Code end...
