@@ -2,13 +2,40 @@ let formSubmit = document.querySelector("#registrationForm");
 let fullName = document.querySelector("#fullName");
 let fullNameError = document.createElement("p");
 document.querySelector(".name-field").appendChild(fullNameError);
+let profilePhoto = document.querySelector(".photo-section");
+let profilePhotoError = document.createElement("p");
+profilePhoto.appendChild(profilePhotoError);
 
-//Full Name Code Started......
+let profilePhotoInput = document.querySelector("#profilePhoto");
+let allowedType = ["image/jpeg","image/jpg", "image/png"];
+
+//Profile Photo Code Started.....
+profilePhotoInput.addEventListener("change", function () {
+  if(profilePhotoInput.files.length === 0){
+    profilePhotoError.textContent = "";
+  }else{
+    let files = profilePhotoInput.files[0];
+    if(!allowedType.includes(files.type)){
+      profilePhotoError.textContent = "Invalid Image";
+      profilePhotoError.style.color = "red";
+    }else if(files.size > 2*1024*1024){
+      profilePhotoError.textContent = "File size must be under 2MB";
+      profilePhotoError.style.color = "red";
+      profilePhotoInput.value = "";
+    }else{
+      profilePhotoError.textContent = "Valid Image";
+      profilePhotoError.style.color = "green";
+    }
+  }
+  
+});//Profile Code End....
+
 formSubmit.addEventListener("submit", function (FormDetail) {
   FormDetail.preventDefault();
   let fullNameCheck = fullName.value.trim();
   let isvalid = true;
 
+  //Full Name Code Started......
   if (fullNameCheck === "") {
     fullNameError.textContent = "Full Name is required";
     fullNameError.style.color = "red";
@@ -29,5 +56,7 @@ formSubmit.addEventListener("submit", function (FormDetail) {
       fullNameError.textContent = "Valid Name";
       fullNameError.style.color = "green";
     }
-  }
-});//Full Name Code Close...
+  } //Full Name Code Close...
+
+  
+});
