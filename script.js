@@ -140,3 +140,34 @@ PositionSelected.addEventListener("change", function(){
 
 
 //Date of birth Functionality code Started....
+DateOfbirth.addEventListener("change", function(){
+  let dobDate = new Date(DateOfbirth.value);
+  let currentDate = new Date();
+  let DateOfbirthisValue = true;
+  if(DateOfbirth.value === ""){
+    DateOfbirthError.textContent = "Date of Birth is required";
+    DateOfbirthError.style.color = "red";
+    DateOfbirthisValue = false;
+  }else if(dobDate > currentDate){
+    DateOfbirthError.textContent = "Future date is not allowed.";
+    DateOfbirthError.style.color = "red";
+    DateOfbirthisValue = false
+  }else{
+    let minimumAge = new Date();
+    minimumAge.setFullYear(currentDate.getFullYear() - 18);
+    if(dobDate > minimumAge){
+      DateOfbirthError.textContent = "You must be at least 18 years old.";
+      DateOfbirthError.style.color = "red";
+      DateOfbirthisValue = false;
+    }else{
+      DateOfbirthError.textContent = "";
+    }
+  }
+
+  if(DateOfbirthisValue){
+    DateOfbirthError.textContent = "Valid DOB";
+    DateOfbirthError.style.color = "green";
+  }
+
+
+});//DOB functionality Code End....
