@@ -5,6 +5,10 @@ document.querySelector(".name-field").appendChild(fullNameError);
 let profilePhoto = document.querySelector(".photo-section");
 let profilePhotoError = document.createElement("p");
 profilePhoto.appendChild(profilePhotoError);
+let Constituencyinput = document.querySelector("#constituency");
+let constituencyError = document.createElement("p");
+Constituencyinput.parentElement.appendChild(constituencyError);
+
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg","image/jpg", "image/png"];
@@ -63,3 +67,32 @@ formSubmit.addEventListener("submit", function (FormDetail) {
 
 
 //Constituency Validation Code Started....
+Constituencyinput.addEventListener("input", function(){
+  let constituencyCheck = Constituencyinput.value.trim();
+  let constituencyisValue = true;
+  if(constituencyCheck === ""){
+    constituencyError.textContent = "Enter a Constituency";
+    constituencyError.style.color = "red";
+    constituencyisValue = false;
+    
+  }else{
+    if(constituencyCheck.length < 2){
+      constituencyError.textContent = "Constituency must be at least 2 characters long";
+      constituencyError.style.color = "red";
+      constituencyisValue = false;
+    }else{
+      let constituencyRegex = /^[a-zA-Z -]+$/;
+      let ConstituencyAnswer = constituencyRegex.test(constituencyCheck);
+      if(!ConstituencyAnswer){
+        constituencyError.textContent = "Only letters, spaces, and hyphens are allowed.";
+        constituencyError.style.color = "red";
+        constituencyisValue = false;
+      }
+    }
+
+    if(constituencyisValue){
+      constituencyError.textContent = "Valid Constituency";
+      constituencyError.style.color = "green";  
+    }
+  }
+});
