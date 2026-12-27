@@ -11,6 +11,9 @@ Constituencyinput.parentElement.appendChild(constituencyError);
 let Politicalparty = document.querySelector("#party");
 let PoliticalpartyError = document.createElement("p");
 Politicalparty.parentElement.appendChild(PoliticalpartyError);
+let PositionSelected = document.querySelector("#position");
+let PositionError = document.createElement("p");
+PositionSelected.parentElement.appendChild(profilePhotoError);
 
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
@@ -95,7 +98,7 @@ Constituencyinput.addEventListener("input", function () {
       constituencyError.style.color = "green";
     }
   }
-});
+});//Constituency Validation Code End.....
 
 //Political Party Functionality Code Started...
 Politicalparty.addEventListener("change", function () {
@@ -114,3 +117,6 @@ Politicalparty.addEventListener("change", function () {
   }
 
 });//Political Party Code End...
+
+
+//Position Functionality Code Started...
