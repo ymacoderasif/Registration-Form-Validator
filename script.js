@@ -20,6 +20,9 @@ DateOfbirth.parentElement.appendChild(DateOfbirthError);
 let genderSelect = document.querySelector(".gender-options");
 let GenderError = document.createElement("p");
 genderSelect.parentElement.appendChild(GenderError);
+let visionMission = document.querySelector("#vision");
+let visionMissionError = document.createElement("p");
+visionMission.parentElement.appendChild(visionMissionError);
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -190,3 +193,6 @@ let selectGender = document.querySelector('input[name="gender"]:checked');
     }
   });
 });
+
+
+//Vision Mission Code Started...
