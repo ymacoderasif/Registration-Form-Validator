@@ -30,6 +30,10 @@ let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
 let CollageError = document.createElement("p");
 Collage.parentElement.appendChild(CollageError);
+let GraduationYear = educationInput[2];
+let GraduationYearError = document.createElement("p");
+GraduationYear.parentElement.appendChild(GraduationYearError);
+
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -267,3 +271,6 @@ Collage.addEventListener("input", function(){
   }
 
 });//Collage Code End...
+
+
+//Graduation Year Code Started...
