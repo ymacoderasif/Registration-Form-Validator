@@ -23,17 +23,20 @@ genderSelect.parentElement.appendChild(GenderError);
 let visionMission = document.querySelector("#vision");
 let visionMissionError = document.createElement("p");
 visionMission.parentElement.appendChild(visionMissionError);
-let educationInput = document.querySelectorAll(".education-box input[type='text']");
+let educationInput = document.querySelectorAll(
+  ".education-box input[type='text']",
+);
 let Degree = educationInput[0];
 let Collage = educationInput[1];
 let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
 let CollageError = document.createElement("p");
 Collage.parentElement.appendChild(CollageError);
-let GraduationYear = educationInput[2];
+let GraduationYear = document.querySelector(
+  ".education-box input[type='number']",
+);
 let GraduationYearError = document.createElement("p");
 GraduationYear.parentElement.appendChild(GraduationYearError);
-
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -117,160 +120,171 @@ Constituencyinput.addEventListener("input", function () {
       constituencyError.style.color = "green";
     }
   }
-});//Constituency Validation Code End.....
+}); //Constituency Validation Code End.....
 
 //Political Party Functionality Code Started...
 Politicalparty.addEventListener("change", function () {
   let PoliticalValue = true;
-  if(Politicalparty.value === ""){
+  if (Politicalparty.value === "") {
     PoliticalpartyError.textContent = "Please select a political party.";
     PoliticalpartyError.style.color = "red";
     PoliticalValue = false;
-  }else {
+  } else {
     PoliticalpartyError.textContent = "";
   }
 
-  if(PoliticalValue){
+  if (PoliticalValue) {
     PoliticalpartyError.textContent = `${Politicalparty.value} Party Selected`;
     PoliticalpartyError.style.color = "green";
   }
-
-});//Political Party Code End...
-
+}); //Political Party Code End...
 
 //Position Functionality Code Started...
-PositionSelected.addEventListener("change", function(){
+PositionSelected.addEventListener("change", function () {
   let PositionIsvalue = true;
-  if(PositionSelected.value === ""){
+  if (PositionSelected.value === "") {
     PositionError.textContent = "Please select a position.";
     PositionError.style.color = "red";
     PositionIsvalue = false;
-  }else{
+  } else {
     PositionError.textContent = "";
   }
-  if(PositionIsvalue){
+  if (PositionIsvalue) {
     PositionError.textContent = `${PositionSelected.value} Selected`;
     PositionError.style.color = "green";
   }
-
-});//Position Functionality Code end...
-
+}); //Position Functionality Code end...
 
 //Date of birth Functionality code Started....
-DateOfbirth.addEventListener("change", function(){
+DateOfbirth.addEventListener("change", function () {
   let dobDate = new Date(DateOfbirth.value);
   let currentDate = new Date();
   let DateOfbirthisValue = true;
-  if(DateOfbirth.value === ""){
+  if (DateOfbirth.value === "") {
     DateOfbirthError.textContent = "Date of Birth is required";
     DateOfbirthError.style.color = "red";
     DateOfbirthisValue = false;
-  }else if(dobDate > currentDate){
+  } else if (dobDate > currentDate) {
     DateOfbirthError.textContent = "Future date is not allowed.";
     DateOfbirthError.style.color = "red";
-    DateOfbirthisValue = false
-  }else{
+    DateOfbirthisValue = false;
+  } else {
     let minimumAge = new Date();
     minimumAge.setFullYear(currentDate.getFullYear() - 18);
-    if(dobDate > minimumAge){
+    if (dobDate > minimumAge) {
       DateOfbirthError.textContent = "You must be at least 18 years old.";
       DateOfbirthError.style.color = "red";
       DateOfbirthisValue = false;
-    }else{
+    } else {
       DateOfbirthError.textContent = "";
     }
   }
 
-  if(DateOfbirthisValue){
+  if (DateOfbirthisValue) {
     DateOfbirthError.textContent = "Valid DOB";
     DateOfbirthError.style.color = "green";
   }
-
-
-});//DOB functionality Code End....
-
+}); //DOB functionality Code End....
 
 //Gender functionality Code Started...
-document.querySelectorAll('input[name="gender"]').forEach(function(radio){
-  radio.addEventListener("change",function(){
-let selectGender = document.querySelector('input[name="gender"]:checked');
+document.querySelectorAll('input[name="gender"]').forEach(function (radio) {
+  radio.addEventListener("change", function () {
+    let selectGender = document.querySelector('input[name="gender"]:checked');
 
-    if(!selectGender){
+    if (!selectGender) {
       GenderError.textContent = "Plese Select Your Gender";
       GenderError.style.color = "red";
-    }else{
+    } else {
       GenderError.textContent = `${selectGender.value} Selected`;
       GenderError.style.color = "green";
     }
   });
 });
 
-
 //Vision Mission Code Started...
-visionMission.addEventListener("input", function(){
+visionMission.addEventListener("input", function () {
   const value = visionMission.value;
   const trimmedVisionValue = value.trim();
-  if(value === ""){
+  if (value === "") {
     visionMissionError.textContent = "Vision & Mission is required.";
     visionMissionError.style.color = "red";
-  }else if(trimmedVisionValue === ""){
-    visionMissionError.textContent = "Vision & Mission cannot contain only spaces.";
+  } else if (trimmedVisionValue === "") {
+    visionMissionError.textContent =
+      "Vision & Mission cannot contain only spaces.";
     visionMissionError.style.color = "red";
-  }else if(value.length < 20){
+  } else if (value.length < 20) {
     visionMissionError.textContent = "Minimum 20 characters are required.";
     visionMissionError.style.color = "red";
-  }else if(value.length > 500){
+  } else if (value.length > 500) {
     visionMissionError.textContent = "Maximum 500 characters are allowed.";
     visionMissionError.style.color = "red";
-  }else{
+  } else {
     visionMissionError.textContent = "Valid Vision & Mission";
     visionMissionError.style.color = "green";
   }
-
-});//Vision & Mission Code End...
-
+}); //Vision & Mission Code End...
 
 //Degree Validation Code Started.....
-Degree.addEventListener("input",function(){
+Degree.addEventListener("input", function () {
   const degreevalue = Degree.value;
   const DegreeTrimmed = degreevalue.trim();
 
-  if(degreevalue === ""){
+  if (degreevalue === "") {
     DegreeError.textContent = "Degree is required.";
     DegreeError.style.color = "red";
-  }else if(DegreeTrimmed === ""){
+  } else if (DegreeTrimmed === "") {
     DegreeError.textContent = "Degree cannot contain only spaces.";
     DegreeError.style.color = "red";
-  }else if(degreevalue.length < 2){
+  } else if (degreevalue.length < 2) {
     DegreeError.textContent = "Degree must be at least 2 characters.";
     DegreeError.style.color = "red";
-  }else{
+  } else {
     DegreeError.textContent = "Valid Degree";
     DegreeError.style.color = "green";
   }
-
-});//Degree code End... 
-
+}); //Degree code End...
 
 //Collage Functionality code Started....
-Collage.addEventListener("input", function(){
+Collage.addEventListener("input", function () {
   const collageValue = Collage.value;
   const collageTrimmed = collageValue.trim();
-  if(collageValue === ""){
+  if (collageValue === "") {
     CollageError.textContent = "College / University is required";
     CollageError.style.color = "red";
-  }else if(collageTrimmed === ""){
-    CollageError.textContent = "College / University cannot contain only spaces.";
+  } else if (collageTrimmed === "") {
+    CollageError.textContent =
+      "College / University cannot contain only spaces.";
     CollageError.style.color = "red";
-  }else if(collageValue.length < 3){
+  } else if (collageValue.length < 3) {
     CollageError.textContent = "Minimum 3 characters are required.";
     CollageError.style.color = "red";
-  }else{
+  } else {
     CollageError.textContent = "Valid Collage Name";
     CollageError.style.color = "green";
   }
-
-});//Collage Code End...
-
+}); //Collage Code End...
 
 //Graduation Year Code Started...
+GraduationYear.addEventListener("input", function () {
+  let GraduationCurrentyear = new Date().getFullYear();
+  let GraduationyearCompleted = Number(GraduationYear.value);
+  const GraduationValue = GraduationYear.value;
+  const GraduationTrimmed = GraduationValue.trim();
+
+  if (GraduationValue === "") {
+    GraduationYearError.textContent = "Graduation Year is required.";
+    GraduationYearError.style.color = "red";
+  } else if (GraduationValue.length !== 4) {
+    GraduationYearError.textContent = "Enter a valid 4-digit year";
+    GraduationYearError.style.color = "red";
+  } else if (isNaN(GraduationyearCompleted)) {
+    GraduationYearError.textContent = "Only Numbers Allowed";
+    GraduationYearError.style.color = "red";
+  } else if (GraduationyearCompleted > GraduationCurrentyear) {
+    GraduationYearError.textContent = "Future year is not allowed.";
+    GraduationYearError.style.color = "red";
+  } else {
+    GraduationYearError.textContent = "Valid";
+    GraduationYearError.style.color = "green";
+  }
+});//Graduation Year Functionality Completed....
