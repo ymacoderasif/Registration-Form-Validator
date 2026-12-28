@@ -196,3 +196,24 @@ let selectGender = document.querySelector('input[name="gender"]:checked');
 
 
 //Vision Mission Code Started...
+visionMission.addEventListener("input", function(){
+  const value = visionMission.value;
+  const trimmedVisionValue = value.trim();
+  if(value === ""){
+    visionMissionError.textContent = "Vision & Mission is required.";
+    visionMissionError.style.color = "red";
+  }else if(trimmedVisionValue === ""){
+    visionMissionError.textContent = "Vision & Mission cannot contain only spaces.";
+    visionMissionError.style.color = "red";
+  }else if(value.length < 20){
+    visionMissionError.textContent = "Minimum 20 characters are required.";
+    visionMissionError.style.color = "red";
+  }else if(value.length > 500){
+    visionMissionError.textContent = "Maximum 500 characters are allowed.";
+    visionMissionError.style.color = "red";
+  }else{
+    visionMissionError.textContent = "Valid Vision & Mission";
+    visionMissionError.style.color = "green";
+  }
+
+});//Vision & Mission Code End...
