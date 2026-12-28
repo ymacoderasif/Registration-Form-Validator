@@ -328,3 +328,68 @@ educationContainer.addEventListener("click",function(e){
     box.remove();
   }
 });//cancel button code end....
+
+//Save Button Code Started....
+educationContainer.addEventListener("click", function (e) {
+  if (e.target.classList.contains("save-btn")) {
+    let box = e.target.closest(".education-box");
+    let inputs = box.querySelectorAll("input");
+    let degreeVal = inputs[0].value.trim();
+    let collegeVal = inputs[1].value.trim();
+    let yearVal = inputs[2].value.trim();
+    let currentYear = new Date().getFullYear();
+    let yearNum = Number(yearVal);
+
+    // Validation checks
+    if (degreeVal === "" || degreeVal.length < 2) {
+      alert("Please enter a valid Degree (min 2 characters).");
+      return;
+    }
+    if (collegeVal === "" || collegeVal.length < 3) {
+      alert("Please enter a valid College / University (min 3 characters).");
+      return;
+    }
+    if (yearVal === "" || yearVal.length !== 4 || isNaN(yearNum) || yearNum > currentYear) {
+      alert("Please enter a valid 4-digit graduation year (not in the future).");
+      return;
+    }
+
+    // Create record display element
+    let recordDiv = document.createElement("div");
+    recordDiv.classList.add("education-record");
+    recordDiv.innerHTML = `
+        <div>
+            <small>Degree</small>
+            <p>${degreeVal}</p>
+        </div>
+        <div>
+            <small>College / University</small>
+            <p>${collegeVal}</p>
+        </div>
+        <div>
+            <small>Graduation Year</small>
+            <p>${yearVal}</p>
+        </div>
+        <div class="record-icons">
+            <button type="button" class="edit-btn">✏️</button>
+            <button type="button" class="delete-btn">🗑️</button>
+        </div>
+    `;
+
+    // Insert record before the education container or after the box
+    box.parentNode.insertBefore(recordDiv, box);
+    // Hide input form
+    box.style.display = "none";
+
+    // Handle Delete & Edit on the created record
+    recordDiv.addEventListener("click", function (ev) {
+      if (ev.target.classList.contains("delete-btn")) {
+        recordDiv.remove();
+        box.remove();
+      } else if (ev.target.classList.contains("edit-btn")) {
+        box.style.display = "block";
+        recordDiv.remove();
+      }
+    });
+  }
+});//Save Button Code end...
