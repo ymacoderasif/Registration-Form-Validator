@@ -32,11 +32,12 @@ let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
 let CollageError = document.createElement("p");
 Collage.parentElement.appendChild(CollageError);
-let GraduationYear = document.querySelector(".education-box input[type='number']");
+let GraduationYear = document.querySelector(
+  ".education-box input[type='number']",
+);
 let GraduationYearError = document.createElement("p");
 GraduationYear.parentElement.appendChild(GraduationYearError);
-let EducationCreate = document.querySelector(".education-heading");
-let EducationBtn = document.querySelector("#addEducation");
+
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -287,7 +288,36 @@ GraduationYear.addEventListener("input", function () {
     GraduationYearError.textContent = "Valid";
     GraduationYearError.style.color = "green";
   }
-});//Graduation Year Functionality Completed....
-
+}); //Graduation Year Functionality Completed....
 
 //Add Another Education code Started...
+let addEducationBtn = document.querySelector("#addEducation");
+let educationContainer = document.querySelector("#educationContainer");
+
+addEducationBtn.addEventListener("click", function () {
+  let newEducationBox = document.createElement("div");
+  newEducationBox.classList.add("education-box");
+
+  newEducationBox.innerHTML = `
+      <div class="field">
+          <label>Degree</label>
+          <input type="text" placeholder="Enter Degree">
+      </div>
+      <div class="field">
+          <label>College / University</label>
+          <input type="text" placeholder="Enter College / University">
+      </div>
+      <div class="field">
+          <label>Graduation Year</label>
+          <input type="number" placeholder="YYYY">
+      </div>
+      <div class="education-actions">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="button" class="save-btn">Save</button>
+      </div>
+  `;
+
+  educationContainer.appendChild(newEducationBox);
+});
+
+
