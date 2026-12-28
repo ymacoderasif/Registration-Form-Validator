@@ -260,7 +260,7 @@ Collage.addEventListener("input", function () {
     CollageError.textContent = "Minimum 3 characters are required.";
     CollageError.style.color = "red";
   } else {
-    CollageError.textContent = "Valid Collage Name";
+    CollageError.textContent = "Valid College Name";
     CollageError.style.color = "green";
   }
 }); //Collage Code End...
@@ -321,3 +321,10 @@ addEducationBtn.addEventListener("click", function () {
 });
 
 
+//Cancel Button Code Started...
+educationContainer.addEventListener("click",function(e){
+  if(e.target.classList.contains("cancel-btn")){
+    let box = e.target.closest(".education-box");
+    box.remove();
+  }
+});//cancel button code end....
