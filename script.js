@@ -23,9 +23,13 @@ genderSelect.parentElement.appendChild(GenderError);
 let visionMission = document.querySelector("#vision");
 let visionMissionError = document.createElement("p");
 visionMission.parentElement.appendChild(visionMissionError);
-let Degree = document.querySelector(".education-box input[type='text']");
+let educationInput = document.querySelectorAll(".education-box input[type='text']");
+let Degree = educationInput[0];
+let Collage = educationInput[1];
 let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
+let CollageError = document.createElement("p");
+Collage.parentElement.appendChild(CollageError);
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -241,4 +245,25 @@ Degree.addEventListener("input",function(){
     DegreeError.style.color = "green";
   }
 
-});
+});//Degree code End... 
+
+
+//Collage Functionality code Started....
+Collage.addEventListener("input", function(){
+  const collageValue = Collage.value;
+  const collageTrimmed = collageValue.trim();
+  if(collageValue === ""){
+    CollageError.textContent = "College / University is required";
+    CollageError.style.color = "red";
+  }else if(collageTrimmed === ""){
+    CollageError.textContent = "College / University cannot contain only spaces.";
+    CollageError.style.color = "red";
+  }else if(collageValue.length < 3){
+    CollageError.textContent = "Minimum 3 characters are required.";
+    CollageError.style.color = "red";
+  }else{
+    CollageError.textContent = "Valid Collage Name";
+    CollageError.style.color = "green";
+  }
+
+});//Collage Code End...
