@@ -32,11 +32,11 @@ let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
 let CollageError = document.createElement("p");
 Collage.parentElement.appendChild(CollageError);
-let GraduationYear = document.querySelector(
-  ".education-box input[type='number']",
-);
+let GraduationYear = document.querySelector(".education-box input[type='number']");
 let GraduationYearError = document.createElement("p");
 GraduationYear.parentElement.appendChild(GraduationYearError);
+let EducationCreate = document.querySelector(".education-heading");
+let EducationBtn = document.querySelector("#addEducation");
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -288,3 +288,6 @@ GraduationYear.addEventListener("input", function () {
     GraduationYearError.style.color = "green";
   }
 });//Graduation Year Functionality Completed....
+
+
+//Add Another Education code Started...
