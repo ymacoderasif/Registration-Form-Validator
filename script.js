@@ -23,6 +23,9 @@ genderSelect.parentElement.appendChild(GenderError);
 let visionMission = document.querySelector("#vision");
 let visionMissionError = document.createElement("p");
 visionMission.parentElement.appendChild(visionMissionError);
+let Degree = document.querySelector(".education-box");
+let DegreeError = document.createElement("p");
+Degree.parentElement.appendChild(DegreeError);
 
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
@@ -217,3 +220,6 @@ visionMission.addEventListener("input", function(){
   }
 
 });//Vision & Mission Code End...
+
+
+//Degree Validation Code Started.....
