@@ -23,7 +23,7 @@ genderSelect.parentElement.appendChild(GenderError);
 let visionMission = document.querySelector("#vision");
 let visionMissionError = document.createElement("p");
 visionMission.parentElement.appendChild(visionMissionError);
-let Degree = document.querySelector(".education-box");
+let Degree = document.querySelector(".education-box input[type='text']");
 let DegreeError = document.createElement("p");
 Degree.parentElement.appendChild(DegreeError);
 
@@ -223,3 +223,22 @@ visionMission.addEventListener("input", function(){
 
 
 //Degree Validation Code Started.....
+Degree.addEventListener("input",function(){
+  const degreevalue = Degree.value;
+  const DegreeTrimmed = degreevalue.trim();
+
+  if(degreevalue === ""){
+    DegreeError.textContent = "Degree is required.";
+    DegreeError.style.color = "red";
+  }else if(DegreeTrimmed === ""){
+    DegreeError.textContent = "Degree cannot contain only spaces.";
+    DegreeError.style.color = "red";
+  }else if(degreevalue.length < 2){
+    DegreeError.textContent = "Degree must be at least 2 characters.";
+    DegreeError.style.color = "red";
+  }else{
+    DegreeError.textContent = "Valid Degree";
+    DegreeError.style.color = "green";
+  }
+
+});
