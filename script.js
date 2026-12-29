@@ -38,7 +38,6 @@ let GraduationYear = document.querySelector(
 let GraduationYearError = document.createElement("p");
 GraduationYear.parentElement.appendChild(GraduationYearError);
 
-
 let profilePhotoInput = document.querySelector("#profilePhoto");
 let allowedType = ["image/jpeg", "image/jpg", "image/png"];
 
@@ -67,6 +66,7 @@ formSubmit.addEventListener("submit", function (FormDetail) {
   FormDetail.preventDefault();
   let fullNameCheck = fullName.value.trim();
   let isvalid = true;
+  let isformValid = true;
 
   if (fullNameCheck === "") {
     fullNameError.textContent = "Full Name is required";
@@ -393,3 +393,79 @@ educationContainer.addEventListener("click", function (e) {
     });
   }
 });//Save Button Code end...
+
+
+//Form Save Button Code Started....
+formSubmit.addEventListener("submit", function (FormDetail) {
+  let isformValid = true;
+
+  // 1. Full Name Validation
+  let fullNameCheck = fullName.value.trim();
+  if (fullNameCheck === "") {
+    fullNameError.textContent = "Full Name is required";
+    fullNameError.style.color = "red";
+    isformValid = false;
+  } else if (fullNameCheck.length < 3) {
+    fullNameError.textContent = "Name must be at least 3 characters long";
+    fullNameError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 2. Profile Photo Validation
+  if (profilePhotoInput.files.length === 0) {
+    profilePhotoError.textContent = "Profile Photo is required";
+    profilePhotoError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 3. Constituency Validation
+  if (Constituencyinput.value.trim() === "") {
+    constituencyError.textContent = "Constituency is required";
+    constituencyError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 4. Political Party Validation
+  if (Politicalparty.value === "") {
+    PoliticalpartyError.textContent = "Please select a political party.";
+    PoliticalpartyError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 5. Position Validation
+  if (PositionSelected.value === "") {
+    PositionError.textContent = "Please select a position.";
+    PositionError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 6. Date of Birth Validation
+  if (DateOfbirth.value === "") {
+    DateOfbirthError.textContent = "Date of Birth is required";
+    DateOfbirthError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 7. Gender Validation
+  let selectGender = document.querySelector('input[name="gender"]:checked');
+  if (!selectGender) {
+    GenderError.textContent = "Please select your gender.";
+    GenderError.style.color = "red";
+    isformValid = false;
+  }
+
+  // 8. Vision & Mission Validation
+  if (visionMission.value.trim() === "" || visionMission.value.length < 20) {
+    visionMissionError.textContent = "Vision is required (min 20 characters).";
+    visionMissionError.style.color = "red";
+    isformValid = false;
+  }
+
+  // Final Decision
+  if (!isformValid) {
+    FormDetail.preventDefault();
+    alert("Please fill all required fields correctly.");
+  } else {
+    alert("Form Submitted Successfully!");
+  }
+});//form submit code end...
